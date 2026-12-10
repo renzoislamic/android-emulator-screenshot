@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Drives the live RENZO APK on the emulator: first-run location step, then the
-# "open location settings" button, then screenshots the screen it opens.
+# Drives the live RENZO APK on the emulator: home -> Settings -> replay the
+# first-run tour -> tour's location step -> "open location settings" button,
+# screenshotting each step and the screen the button opens.
 set -x
 PKG=com.renzo.islamic
 APK_URL=https://renzo-copy.pages.dev/Renzo.apk
@@ -22,17 +23,14 @@ adb shell pm grant $PKG android.permission.ACCESS_COARSE_LOCATION 2>&1 | tee -a 
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>&1 | tee -a timings.txt || true
 adb shell settings put secure location_mode 0 2>&1 | tee -a timings.txt || true
 adb shell am start -W -n $PKG/.MainActivity 2>&1 | tail -3 | tee -a timings.txt
-sleep 35
+sleep 30
 
-adb exec-out screencap -p > shot-01-launch.png
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-adb shell cat /sdcard/ui.xml > ui-01.xml 2>/dev/null || true
-adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tee -a timings.txt
+focus() { adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tee -a timings.txt; }
+dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb shell cat /sdcard/ui.xml > "$1" 2>/dev/null || true; }
 
 tap_text() {
   needle="$1"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-  adb shell cat /sdcard/ui.xml > ui-tmp.xml 2>/dev/null || true
+  dump ui-tmp.xml
   xy=$(python3 - "$needle" <<'PYEOF'
 import re,sys
 import xml.etree.ElementTree as ET
@@ -45,7 +43,7 @@ for n in root.iter('node'):
     txt=(n.get('text') or '')+' '+(n.get('content-desc') or '')
     if needle in txt:
         m=re.findall(r'-?\d+', n.get('bounds') or '')
-        if len(m)==4:
+        if len(m)==4 and (int(m[2])-int(m[0]))>0:
             print((int(m[0])+int(m[2]))//2, (int(m[1])+int(m[3]))//2)
             break
 PYEOF
@@ -56,22 +54,26 @@ PYEOF
   return 0
 }
 
-step() {
-  n="$1"; label="$2"; pause="$3"
-  echo "== step $n: $label" | tee -a timings.txt
-  tap_text "$label" || true
-  sleep "$pause"
-  adb exec-out screencap -p > "shot-$n.png"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-  adb shell cat /sdcard/ui.xml > "ui-$n.xml" 2>/dev/null || true
-  adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tee -a timings.txt
-}
+snap() { adb exec-out screencap -p > "shot-$1.png"; dump "ui-$1.xml"; focus; }
 
-step 02 "تخطي دلوقتي" 10
-step 03 "مش دلوقتي" 8
-step 04 "حدد موقعي" 22
-step 05 "افتح إعدادات الموقع" 10
+snap 01-home
+tap_text "الإعدادات" || adb shell input tap 90 239
+sleep 8
+snap 02-settings
+
+tap_text "إعادة الجولة التعريفية" || { adb shell input swipe 540 1900 540 1100 400; sleep 2; tap_text "إعادة الجولة التعريفية"; }
+sleep 12
+snap 03-tour
+
+tap_text "حدد موقعي"
+sleep 22
+snap 04-locerror
+
+tap_text "افتح إعدادات الموقع"
+sleep 8
+snap 05-opened
 adb exec-out screencap -p > shot-06-settings.png
-adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tee -a timings.txt
+focus
+
 adb logcat -d > logcat.txt 2>/dev/null || true
 ls -l shot-*.png | tee -a timings.txt
