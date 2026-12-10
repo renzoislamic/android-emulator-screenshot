@@ -1,0 +1,43 @@
+android_release=14
+android_sdk=34
+device_model=sdk_gphone64_x86_64
+emulator_ready_s=0  utc=2026-12-10T05:45:57Z
+network_up_s=136  utc=2026-12-10T05:48:13Z
+Package com.google.android.apps.nexuslauncher new state: disabled-user
+launcher_disabled_s=137  utc=2026-12-10T05:48:14Z
+== installing Sherkati-1.0.0.apk
+Performing Streamed Install
+Success
+apk_installed_s=138  utc=2026-12-10T05:48:15Z
+== launching com.dianaec.companyboard (launcher activity)
+Events injected: 1
+## Network stats: elapsed time=33ms (0ms mobile, 0ms wifi, 33ms not connected)
+app_launched_s=138  utc=2026-12-10T05:48:15Z
+first_frame_wait_done_s=183  utc=2026-12-10T05:49:00Z
+shot_01 at 183s    mCurrentFocus=Window{85db592 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+shot_02 at 194s    mCurrentFocus=Window{85db592 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+shot_03 at 204s    mCurrentFocus=Window{85db592 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+shot_04 at 214s    mCurrentFocus=Window{85db592 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+shots_done_s=224  utc=2026-12-10T05:49:41Z
+== final focus:   mCurrentFocus=Window{85db592 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+--- chromium / network log lines ---
+12-10 05:48:15.911  6545  6545 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-10 05:48:16.051  6589  6589 W iew:webview_apk: Entry not found
+12-10 05:48:16.057  6589  6589 D nativeloader: Configuring clns-6 for other apk /data/app/~~zP-i0eYUCQpzMQVKaS9ayQ==/com.google.android.trichromelibrary_567263637-nsLzSLVap2nIqiI5UmvTRA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~SIEAgA7ZN6c6v4B2O8b7SQ==/com.google.android.webview-GtbzOepBJiOQHFK0sSOLAw==/lib/x86_64:/data/app/~~SIEAgA7ZN6c6v4B2O8b7SQ==/com.google.android.webview-GtbzOepBJiOQHFK0sSOLAw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zP-i0eYUCQpzMQVKaS9ayQ==/com.google.android.trichromelibrary_567263637-nsLzSLVap2nIqiI5UmvTRA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-10 05:48:16.101  6589  6589 D nativeloader: Configuring clns-7 for other apk /data/app/~~SIEAgA7ZN6c6v4B2O8b7SQ==/com.google.android.webview-GtbzOepBJiOQHFK0sSOLAw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~SIEAgA7ZN6c6v4B2O8b7SQ==/com.google.android.webview-GtbzOepBJiOQHFK0sSOLAw==/lib/x86_64:/data/app/~~SIEAgA7ZN6c6v4B2O8b7SQ==/com.google.android.webview-GtbzOepBJiOQHFK0sSOLAw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zP-i0eYUCQpzMQVKaS9ayQ==/com.google.android.trichromelibrary_567263637-nsLzSLVap2nIqiI5UmvTRA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-10 05:48:16.218  6589  6589 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
+12-10 05:48:16.218  6589  6589 V GraphicsEnvironment: com.google.android.webview is not listed in per-application setting
+12-10 05:48:16.233  6589  6589 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-10 05:48:16.714  6589  6667 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-10 05:48:18.517  6398  6398 D NavigationModeController:     /product/overlay/GoogleWebViewOverlay.apk
+12-10 05:48:18.933  6545  6545 W ocessService0:0: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/data/app/~~SIEAgA7ZN6c6v4B2O8b7SQ==/com.google.android.webview-GtbzOepBJiOQHFK0sSOLAw==/WebViewGoogle.apk*1194616991]{PCL[]})
+12-10 05:48:19.987  6499  6499 W cr_AwContents: WebView.destroy() called while WebView is still attached to window.
+12-10 05:48:20.007  6398  6398 D NavigationModeController:     /product/overlay/GoogleWebViewOverlay.apk
+12-10 05:48:20.110  6398  6398 D NavigationModeController:     /product/overlay/GoogleWebViewOverlay.apk
+12-10 05:48:26.953   519   609 D ActivityManager: freezing 6589 com.google.android.webview:webview_apk
+12-10 05:48:26.953   519   609 D ActivityManager: freezing 2805 com.google.android.webview:webview_service
+-rw-r--r-- 1 runner runner 323702 Dec 10 05:49 shot-01.png
+-rw-r--r-- 1 runner runner 323410 Dec 10 05:49 shot-02.png
+-rw-r--r-- 1 runner runner 323364 Dec 10 05:49 shot-03.png
+-rw-r--r-- 1 runner runner 323364 Dec 10 05:49 shot-04.png
+workflow_wall_clock_s=328
