@@ -1,0 +1,107 @@
+# Boot a real Android emulator on a free GitHub Actions runner (public repo),
+# install an APK, launch it, and save a screenshot as a downloadable artifact.
+#
+# Public repo => Actions minutes are free and unlimited. The ubuntu runner has
+# /dev/kvm, so the emulator is hardware accelerated and boots in about a minute.
+# No paid runners, no larger runners, no card.
+#
+# How to run: Actions -> android-emulator-screenshot -> Run workflow.
+# The inputs pick the APK, the package to launch, the API level, and how long
+# to wait for the app to render before the screenshot.
+#
+# Outputs:
+#   - artifact "emulator-screenshot": screenshots, timings.txt, logcat.txt
+#   - screenshots/run-<N>-*.png committed to this repo, so the image has a
+#     plain public URL you can open or embed without downloading the artifact
+name: android-emulator-screenshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_path:
+        description: Path of the APK inside this repo
+        required: false
+        default: Sherkati-1.0.0.apk
+      package_name:
+        description: Package name to launch
+        required: false
+        default: com.dianaec.companyboard
+      api_level:
+        description: Android API level
+        required: false
+        default: "34"
+      render_wait_seconds:
+        description: Seconds to wait after launch before the screenshot
+        required: false
+        default: "25"
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Mark start
+        run: echo "WORKFLOW_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Enable KVM (hardware acceleration)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot emulator, install APK, launch, screenshot
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK_PATH: ${{ inputs.apk_path }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          RENDER_WAIT_SECONDS: ${{ inputs.render_wait_seconds }}
+        with:
+          api-level: ${{ inputs.api_level }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none -camera-front none
+          script: bash scripts/emulator-run.sh
+
+      - name: Total wall clock
+        if: always()
+        run: echo "workflow_wall_clock_s=$(( $(date +%s) - WORKFLOW_START_EPOCH ))" | tee -a timings.txt
+
+      - name: Job summary
+        if: always()
+        run: cat timings.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: emulator-screenshot
+          path: |
+            screenshot-1.png
+            screenshot-2.png
+            timings.txt
+            logcat.txt
+          if-no-files-found: warn
+
+      - name: Commit screenshots to the repo (plain public URLs)
+        if: always()
+        run: |
+          mkdir -p screenshots
+          for f in screenshot-1.png screenshot-2.png timings.txt; do
+            if [ -f "$f" ]; then cp "$f" "screenshots/run-${{ github.run_number }}-$f"; fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "Screenshots from run ${{ github.run_number }}"
+            git push
+          fi
