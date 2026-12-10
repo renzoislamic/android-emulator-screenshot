@@ -1,0 +1,47 @@
+android_release=14
+android_sdk=34
+device_model=sdk_gphone64_x86_64
+emulator_ready_s=0  utc=2026-12-10T05:37:51Z
+network_up_s=137  utc=2026-12-10T05:40:08Z
+PING company-board.diana-ec.workers.dev (104.21.22.17) 56(84) bytes of data.
+
+--- company-board.diana-ec.workers.dev ping statistics ---
+Performing Streamed Install
+Success
+apk_installed_s=140  utc=2026-12-10T05:40:11Z
+Events injected: 1
+## Network stats: elapsed time=28ms (0ms mobile, 0ms wifi, 28ms not connected)
+app_launched_s=141  utc=2026-12-10T05:40:12Z
+screenshot_1_s=166  utc=2026-12-10T05:40:37Z
+Events injected: 1
+## Network stats: elapsed time=29ms (0ms mobile, 0ms wifi, 29ms not connected)
+app_relaunched_s=169  utc=2026-12-10T05:40:40Z
+screenshot_2_s=194  utc=2026-12-10T05:41:05Z
+  mCurrentFocus=Window{2933ca9 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{e22283f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  mCurrentFocus=Window{76843a6 u0 Application Not Responding: com.google.android.apps.nexuslauncher}
+  mFocusedApp=ActivityRecord{23aee5 u0 com.dianaec.companyboard/.MainActivity t9}
+--- webview and network log lines ---
+12-10 05:40:40.663   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.dianaec.companyboard UnderlyingNetworks: Null] ]
+12-10 05:40:40.663   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.dianaec.companyboard UnderlyingNetworks: Null] ]
+12-10 05:40:40.663   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.dianaec.companyboard UnderlyingNetworks: Null] ]
+12-10 05:40:40.663   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.dianaec.companyboard UnderlyingNetworks: Null] ]
+12-10 05:40:40.751   523  1812 D CoreBackPreview: Window{bf3a7da u0 com.dianaec.companyboard/com.dianaec.companyboard.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ddd1871, mPriority=0, mIsAnimationCallback=false}
+12-10 05:40:41.104   523   540 I ActivityTaskManager: Displayed com.dianaec.companyboard/.MainActivity for user 0: +1s25ms
+12-10 05:40:41.197   523  2296 D CoreBackPreview: Window{be55461 u0 Splash Screen com.dianaec.companyboard}: Setting back callback null
+12-10 05:40:41.197   523  1082 W InputManager-JNI: Input channel object 'be55461 Splash Screen com.dianaec.companyboard (client)' was disposed without first being removed with the input manager!
+12-10 05:40:43.374  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 1.001 s
+12-10 05:40:43.378  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 1.001 s
+12-10 05:40:43.379  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 1.001 s
+12-10 05:40:43.558  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:40:44.087  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:40:44.299  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:40:47.189  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:40:47.297  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:40:51.076   523   611 D ActivityManager: freezing 2778 com.google.android.webview:webview_service
+12-10 05:40:52.213  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:40:57.195  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+12-10 05:41:02.188  7278  7278 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 2.598 s for first_image_paint 1.001 s
+-rw-r--r-- 1 runner runner 206166 Dec 10 05:40 screenshot-1.png
+-rw-r--r-- 1 runner runner 205824 Dec 10 05:41 screenshot-2.png
+workflow_wall_clock_s=307
