@@ -1,0 +1,22 @@
+-rw-r--r-- 1 runner runner 8475425 Dec 10 09:22 app.apk
+Performing Streamed Install
+Success
+TotalTime: 1510
+WaitTime: 1546
+Complete
+  mCurrentFocus=Window{77dd316 u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+TAP: الإعدادات at 90 239
+  mCurrentFocus=Window{77dd316 u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+TAP: إعادة الجولة التعريفية at 542 429
+  mCurrentFocus=Window{77dd316 u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+TAP: حدد موقعي at 540 1235
+  mCurrentFocus=Window{b3fc74 u0 com.google.android.gms/com.google.android.location.settings.LocationSettingsCheckerActivity}
+NOT_FOUND: افتح إعدادات الموقع
+  mCurrentFocus=Window{b3fc74 u0 com.google.android.gms/com.google.android.location.settings.LocationSettingsCheckerActivity}
+  mCurrentFocus=Window{b3fc74 u0 com.google.android.gms/com.google.android.location.settings.LocationSettingsCheckerActivity}
+-rw-r--r-- 1 runner runner 284510 Dec 10 09:22 shot-01-home.png
+-rw-r--r-- 1 runner runner 226782 Dec 10 09:22 shot-02-settings.png
+-rw-r--r-- 1 runner runner 287760 Dec 10 09:23 shot-03-tour.png
+-rw-r--r-- 1 runner runner 301739 Dec 10 09:23 shot-04-locerror.png
+-rw-r--r-- 1 runner runner 301739 Dec 10 09:23 shot-05-opened.png
+-rw-r--r-- 1 runner runner 301739 Dec 10 09:23 shot-06-settings.png
