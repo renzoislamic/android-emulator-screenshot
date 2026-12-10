@@ -1,0 +1,18 @@
+android_release=14
+android_sdk=34
+device_model=sdk_gphone64_x86_64
+emulator_ready_s=1  utc=2026-12-10T05:27:10Z
+Performing Streamed Install
+Success
+apk_installed_s=2  utc=2026-12-10T05:27:11Z
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=814ms (0ms mobile, 0ms wifi, 814ms not connected)
+app_launched_s=5  utc=2026-12-10T05:27:14Z
+screenshot_1_s=31  utc=2026-12-10T05:27:40Z
+screenshot_2_s=46  utc=2026-12-10T05:27:55Z
+  mCurrentFocus=Window{f39d269 u0 com.dianaec.companyboard/com.dianaec.companyboard.MainActivity}
+  mFocusedApp=ActivityRecord{3994f29 u0 com.dianaec.companyboard/.MainActivity t8}
+-rw-r--r-- 1 runner runner 48975 Dec 10 05:27 screenshot-1.png
+-rw-r--r-- 1 runner runner 49029 Dec 10 05:27 screenshot-2.png
+workflow_wall_clock_s=158
