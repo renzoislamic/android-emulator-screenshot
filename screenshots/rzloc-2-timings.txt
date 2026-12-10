@@ -1,0 +1,26 @@
+-rw-r--r-- 1 runner runner 8475425 Dec 10 09:15 app.apk
+Performing Streamed Install
+Success
+TotalTime: 2505
+WaitTime: 2587
+Complete
+  mCurrentFocus=Window{2d58f6e u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+== step 02: تخطي دلوقتي
+NOT_FOUND: تخطي دلوقتي
+  mCurrentFocus=Window{2d58f6e u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+== step 03: مش دلوقتي
+NOT_FOUND: مش دلوقتي
+  mCurrentFocus=Window{2d58f6e u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+== step 04: حدد موقعي
+NOT_FOUND: حدد موقعي
+  mCurrentFocus=Window{2d58f6e u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+== step 05: افتح إعدادات الموقع
+NOT_FOUND: افتح إعدادات الموقع
+  mCurrentFocus=Window{2d58f6e u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+  mCurrentFocus=Window{2d58f6e u0 com.renzo.islamic/com.renzo.islamic.MainActivity}
+-rw-r--r-- 1 runner runner 284121 Dec 10 09:15 shot-01-launch.png
+-rw-r--r-- 1 runner runner 284179 Dec 10 09:15 shot-02.png
+-rw-r--r-- 1 runner runner 284301 Dec 10 09:16 shot-03.png
+-rw-r--r-- 1 runner runner 284663 Dec 10 09:16 shot-04.png
+-rw-r--r-- 1 runner runner 284663 Dec 10 09:16 shot-05.png
+-rw-r--r-- 1 runner runner 284663 Dec 10 09:16 shot-06-settings.png
