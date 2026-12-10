@@ -66,12 +66,20 @@ sleep 12
 snap 03-tour
 
 tap_text "حدد موقعي"
-sleep 22
-snap 04-locerror
-
-tap_text "افتح إعدادات الموقع"
 sleep 8
-snap 05-opened
+snap 04-gms
+# Play services puts its own "turn on device location" dialog in front; dismiss it
+# so the app's own error state and its settings button can render.
+tap_text "No thanks" || true
+sleep 6
+snap 05-locerror
+if ! tap_text "افتح إعدادات الموقع"; then
+  adb shell input swipe 540 1800 540 1000 400
+  sleep 2
+  tap_text "افتح إعدادات الموقع" || true
+fi
+sleep 8
+snap 06-opened
 adb exec-out screencap -p > shot-06-settings.png
 focus
 
